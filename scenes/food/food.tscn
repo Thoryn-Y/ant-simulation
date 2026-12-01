@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://toxsytq0sg14"]
+
+[sub_resource type="GDScript" id="GDScript_o4lbg"]
+script/source = "extends Node
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o4lbg"]
+size = Vector2(2, 2)
+
+[node name="Food" type="StaticBody2D" unique_id=1731650476]
+collision_layer = 4
+collision_mask = 0
+script = SubResource("GDScript_o4lbg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2013951950]
+shape = SubResource("RectangleShape2D_o4lbg")
+
+[node name="FoodSprite" type="ColorRect" parent="." unique_id=1292907199]
+offset_right = 2.0
+offset_bottom = 2.0
+color = Color(0.70732254, 0.9812278, 0.08827249, 1)

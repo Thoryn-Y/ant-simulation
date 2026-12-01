@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c55w4qgkn5kw1"]
+
+[node name="Ui" type="Node2D" unique_id=769521279]
+
+[node name="AntCountLabel" type="Label" parent="." unique_id=1669265418]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 92.0
+offset_bottom = 33.0
+text = "蚂蚁数量: 0"
+
+[node name="FoodCountLabel" type="Label" parent="." unique_id=357418667]
+offset_left = 10.0
+offset_top = 34.0
+offset_right = 92.0
+offset_bottom = 57.0
+text = "食物数量: 0"
+
+[node name="SpeedLabel" type="Label" parent="." unique_id=990002]
+offset_left = 10.0
+offset_top = 58.0
+offset_right = 340.0
+offset_bottom = 81.0
+text = "倍速 1x (按 1/2/4 切换)"

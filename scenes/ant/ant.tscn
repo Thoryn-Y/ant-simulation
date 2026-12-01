@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://g13tj1r1u5jk"]
+
+[ext_resource type="Script" uid="uid://bxx20mgrtxt0j" path="res://scripts/entities/ant.gd" id="1_m6o5w"]
+[ext_resource type="Texture2D" uid="uid://dq0i1xjac6tbn" path="res://assets/images/ant.png" id="1_t6wqx"]
+
+[node name="Ant" type="Node2D" unique_id=1395474697]
+scale = Vector2(0.4, 0.4)
+script = ExtResource("1_m6o5w")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1709143714]
+texture = ExtResource("1_t6wqx")

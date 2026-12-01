@@ -1,0 +1,42 @@
+[gd_scene load_steps=5 format=3 uid="uid://bw4lmat2qm7x3"]
+
+[ext_resource type="PackedScene" uid="uid://06em5wiokq5k" path="res://scenes/main/main.tscn" id="1_base"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wseg_a"]
+size = Vector2(24, 500)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wseg_b"]
+size = Vector2(24, 380)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wseg_c"]
+size = Vector2(24, 480)
+
+[node name="GameBackground" instance=ExtResource("1_base")]
+
+[node name="TestWall" type="StaticBody2D" parent="." unique_id=998877665]
+collision_layer = 2
+collision_mask = 0
+
+[node name="SegA" type="CollisionShape2D" parent="TestWall" unique_id=998877666]
+position = Vector2(900, 250)
+shape = SubResource("RectangleShape2D_wseg_a")
+
+[node name="Visual" type="Polygon2D" parent="TestWall/SegA" unique_id=881000005]
+color = Color(0.55, 0.33, 0.16, 1)
+polygon = PackedVector2Array(-12, -250, 12, -250, 12, 250, -12, 250)
+
+[node name="SegB" type="CollisionShape2D" parent="TestWall" unique_id=998877667]
+position = Vector2(900, 810)
+shape = SubResource("RectangleShape2D_wseg_b")
+
+[node name="Visual" type="Polygon2D" parent="TestWall/SegB" unique_id=881000006]
+color = Color(0.55, 0.33, 0.16, 1)
+polygon = PackedVector2Array(-12, -190, 12, -190, 12, 190, -12, 190)
+
+[node name="SegC" type="CollisionShape2D" parent="TestWall" unique_id=998877668]
+position = Vector2(900, 1360)
+shape = SubResource("RectangleShape2D_wseg_c")
+
+[node name="Visual" type="Polygon2D" parent="TestWall/SegC" unique_id=881000007]
+color = Color(0.55, 0.33, 0.16, 1)
+polygon = PackedVector2Array(-12, -240, 12, -240, 12, 240, -12, 240)

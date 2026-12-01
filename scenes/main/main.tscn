@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://06em5wiokq5k"]
+
+[ext_resource type="Script" uid="uid://cu84y61ywgde5" path="res://scripts/ui/main_ui.gd" id="1_6q06x"]
+[ext_resource type="Resource" uid="uid://dw0pv25bdi2dx" path="res://config/game_config.tres" id="2_hujxm"]
+[ext_resource type="Script" uid="uid://btmw3hn4md36x" path="res://scripts/core/world_grid.gd" id="2_ow5a4"]
+[ext_resource type="Script" uid="uid://b2p00iiq7eili" path="res://scripts/core/ant_manager.gd" id="3_hujxm"]
+[ext_resource type="PackedScene" uid="uid://g13tj1r1u5jk" path="res://scenes/ant/ant.tscn" id="4_yyfjg"]
+[ext_resource type="Script" uid="uid://5n6f4dbwqd2k" path="res://scripts/core/nest_renderer.gd" id="5_b1x3f"]
+[ext_resource type="PackedScene" uid="uid://c55w4qgkn5kw1" path="res://scenes/ui/ui.tscn" id="6_z175f"]
+[ext_resource type="Script" uid="uid://c430na7ho8icy" path="res://scripts/core/food_manager.gd" id="7_f00d"]
+[ext_resource type="PackedScene" uid="uid://toxsytq0sg14" path="res://scenes/food/food.tscn" id="8_f00d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b1x3f"]
+size = Vector2(2560, 3)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a8run"]
+size = Vector2(2560, 3)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ouso4"]
+size = Vector2(3, 1600)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blune"]
+size = Vector2(3, 1600)
+
+[node name="GameBackground" type="ColorRect" unique_id=506972693 node_paths=PackedStringArray("ant_manager", "world_grid", "food_manager")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.32156863, 0.32156863, 0.32156863, 1)
+script = ExtResource("1_6q06x")
+ant_manager = NodePath("AntManager")
+world_grid = NodePath("WorldGrid")
+food_manager = NodePath("FoodPosition/FoodManager")
+game_config = ExtResource("2_hujxm")
+
+[node name="WorldGrid" type="Node2D" parent="." unique_id=320397150]
+script = ExtResource("2_ow5a4")
+game_config = ExtResource("2_hujxm")
+
+[node name="AntManager" type="Node2D" parent="." unique_id=847080661 node_paths=PackedStringArray("nest_position_node", "nest_renderer")]
+script = ExtResource("3_hujxm")
+ant_scene = ExtResource("4_yyfjg")
+nest_position_node = NodePath("../NestPosition")
+nest_renderer = NodePath("../NestPosition/NestVisuals/NestRenderer")
+game_config = ExtResource("2_hujxm")
+
+[node name="NestPosition" type="Node2D" parent="." unique_id=514099326]
+position = Vector2(300, 200)
+
+[node name="NestVisuals" type="Node2D" parent="NestPosition" unique_id=1594895523]
+
+[node name="NestRenderer" type="Node2D" parent="NestPosition/NestVisuals" unique_id=1957042917]
+script = ExtResource("5_b1x3f")
+game_config = ExtResource("2_hujxm")
+
+[node name="Ui" parent="." unique_id=1931075036 instance=ExtResource("6_z175f")]
+
+[node name="FoodPosition" type="Node2D" parent="." unique_id=1480000840]
+position = Vector2(2000, 1000)
+
+[node name="FoodManager" type="Node2D" parent="FoodPosition" unique_id=123456789 node_paths=PackedStringArray("food_position_node")]
+script = ExtResource("7_f00d")
+food_scene = ExtResource("8_f00d")
+food_position_node = NodePath("..")
+game_config = ExtResource("2_hujxm")
+
+[node name="BoundaryWalls" type="StaticBody2D" parent="." unique_id=2039958962]
+collision_layer = 2
+collision_mask = 0
+
+[node name="TopWall" type="CollisionShape2D" parent="BoundaryWalls" unique_id=547332420]
+position = Vector2(1280, 0)
+shape = SubResource("RectangleShape2D_b1x3f")
+
+[node name="Visual" type="Polygon2D" parent="BoundaryWalls/TopWall" unique_id=881000001]
+color = Color(0.55, 0.33, 0.16, 1)
+polygon = PackedVector2Array(-1280, -1.5, 1280, -1.5, 1280, 1.5, -1280, 1.5)
+
+[node name="BottomWall" type="CollisionShape2D" parent="BoundaryWalls" unique_id=1573568501]
+position = Vector2(1280, 1600)
+shape = SubResource("RectangleShape2D_a8run")
+
+[node name="Visual" type="Polygon2D" parent="BoundaryWalls/BottomWall" unique_id=881000002]
+color = Color(0.55, 0.33, 0.16, 1)
+polygon = PackedVector2Array(-1280, -1.5, 1280, -1.5, 1280, 1.5, -1280, 1.5)
+
+[node name="LeftWall" type="CollisionShape2D" parent="BoundaryWalls" unique_id=215408060]
+position = Vector2(0, 800)
+shape = SubResource("RectangleShape2D_ouso4")
+
+[node name="Visual" type="Polygon2D" parent="BoundaryWalls/LeftWall" unique_id=881000003]
+color = Color(0.55, 0.33, 0.16, 1)
+polygon = PackedVector2Array(-1.5, -800, 1.5, -800, 1.5, 800, -1.5, 800)
+
+[node name="RightWall" type="CollisionShape2D" parent="BoundaryWalls" unique_id=873060808]
+position = Vector2(2560, 800)
+shape = SubResource("RectangleShape2D_blune")
+
+[node name="Visual" type="Polygon2D" parent="BoundaryWalls/RightWall" unique_id=881000004]
+color = Color(0.55, 0.33, 0.16, 1)
+polygon = PackedVector2Array(-1.5, -800, 1.5, -800, 1.5, 800, -1.5, 800)
