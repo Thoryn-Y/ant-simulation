@@ -25,6 +25,7 @@
 - [实测结果](#实测结果)
 - [项目结构](#项目结构)
 - [设计取舍与已知局限](#设计取舍与已知局限)
+- [参考与致谢](#参考与致谢)
 - [许可证](#许可证)
 
 ---
@@ -245,6 +246,23 @@ ant-simulation/
 - **迷宫类地图仍然是弱项**（约 80%，低于无障碍的 95%）：三墙迷宫需要"先远离目标再接近"的迂回，而当前的方向决策只向前方 ±90° 采样，无法主动做退让决定。
 - **搬运模式默认关闭**：开启后食物会被真正移除，系统离开稳态，性能与行为都会变化（同一时刻的开销可比稳态高 15～20%），因此只作为可选实验。
 - **没有做多线程/计算着色器优化**：8 倍速（步频模式，480 步/秒）下 100 只蚂蚁的物理吞吐约 300 步/秒；不同机器的绝对帧率差异可达 2～4 倍。
+
+---
+
+## 参考与致谢
+
+设计阶段横向阅读了以下开源蚁群模拟项目。本项目为 **GDScript 独立实现**，未包含它们的源代码；下列关联均在「机制与参数」层面：
+
+| 项目 | 语言 | 许可 | 与本项目的关系 |
+|---|---|---|---|
+| [johnBuffer/AntSimulator](https://github.com/johnBuffer/AntSimulator) | C++ | MIT | 个体随机偏离系数（`liberty_coef`）、储量耗尽的保底投放与超时返航思路——后两者实测对本项目无效，已关闭 |
+| [piXelicidio/locas-ants](https://github.com/piXelicidio/locas-ants) | Lua | MIT | 位置记忆队列 → 本项目的「返程路线记忆」，是复杂地形上唯一有效的机制 |
+| [bones-ai/rust-ants-colony-simulation](https://github.com/bones-ai/rust-ants-colony-simulation) | Rust | 未声明 | 随机转向系数的取值区间；直飞半径的量级参照 |
+| [StrandedKitty/ants-simulation](https://github.com/StrandedKitty/ants-simulation) | TypeScript | MIT | 对照参考：信息素储量与栅格密度的实现方式 |
+| [SebLague/Ant-Simulation](https://github.com/SebLague/Ant-Simulation) | C# / Unity | GPL-3.0 | 对照参考，未使用其代码 |
+| [riiswa/colony-ant-simulator](https://github.com/riiswa/colony-ant-simulator) | Python | GPL-3.0 | 对照参考，未使用其代码 |
+
+一个共同点值得一提：这些项目多数依靠「已知目标就直冲」「预计算墙距场」「永久灯塔」「上千只蚂蚁」等外部辅助把难度抹平；本项目刻意不采用这些手段，代价是路径收敛更慢，换来的是每一步决策都能归因到局部信息素与个体记忆，没有隐藏的地图知识。
 
 ---
 
